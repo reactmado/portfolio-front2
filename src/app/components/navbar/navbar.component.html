@@ -1,0 +1,13 @@
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-brand">My Portfolio</div>
+    <div class="nav-links">
+      <button (click)="scrollToSection('about')" class="nav-btn">About</button>
+      <button (click)="scrollToSection('projects')" class="nav-btn">Projects</button>
+      <button (click)="scrollToSection('experiences')" class="nav-btn">Experience</button>
+      <button (click)="scrollToSection('tools')" class="nav-btn">Tools</button>
+      <button (click)="scrollToSection('contact')" class="nav-btn">Contact</button>
+      <a routerLink="/dashboard" class="nav-btn dashboard-btn">Dashboard</a>
+    </div>
+  </div>
+</nav>

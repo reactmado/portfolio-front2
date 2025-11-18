@@ -1,0 +1,20 @@
+<section id="experiences" class="experiences-section">
+  <div class="container">
+    <h2 class="section-title">Experience</h2>
+    
+    <div *ngIf="loading" class="loading">Loading experiences...</div>
+    <div *ngIf="error" class="error">{{ error }}</div>
+    
+    <div class="cards-container">
+      <div *ngFor="let experience of experiences" class="card">
+        <div class="card-content">
+          <h3 class="card-title">{{ experience.position }}</h3>
+          <h4 class="company">{{ experience.company }}</h4>
+          <p class="duration">{{ experience.duration }}</p>
+          <p *ngIf="experience.location" class="location">{{ experience.location }}</p>
+          <p class="card-description">{{ experience.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

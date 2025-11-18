@@ -1,0 +1,19 @@
+<section id="tools" class="tools-section">
+  <div class="container">
+    <h2 class="section-title">Tools & Technologies</h2>
+    
+    <div *ngIf="loading" class="loading">Loading tools...</div>
+    <div *ngIf="error" class="error">{{ error }}</div>
+    
+    <div class="cards-container">
+      <div *ngFor="let tool of tools" class="card">
+        <div class="card-content">
+          <img *ngIf="tool.iconUrl" [src]="tool.iconUrl" [alt]="tool.name" class="tool-icon">
+          <h3 class="card-title">{{ tool.name }}</h3>
+          <p class="category">{{ tool.category }}</p>
+          <p *ngIf="tool.proficiency" class="proficiency">{{ tool.proficiency }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

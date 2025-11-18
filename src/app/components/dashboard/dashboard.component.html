@@ -1,0 +1,157 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <h1>Portfolio Dashboard</h1>
+    <a routerLink="/" class="back-btn">Back to Portfolio</a>
+  </div>
+
+  <!-- Projects Section -->
+  <section class="dashboard-section">
+    <div class="section-header">
+      <h2>Projects</h2>
+      <button (click)="openProjectForm()" class="add-btn">Add Project</button>
+    </div>
+    <div class="cards-grid">
+      <div *ngFor="let project of projects" class="dashboard-card">
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.description }}</p>
+        <div class="card-actions">
+          <button (click)="openProjectForm(project)" class="edit-btn">Edit</button>
+          <button (click)="deleteProject(project.id)" class="delete-btn">Delete</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experiences Section -->
+  <section class="dashboard-section">
+    <div class="section-header">
+      <h2>Experiences</h2>
+      <button (click)="openExperienceForm()" class="add-btn">Add Experience</button>
+    </div>
+    <div class="cards-grid">
+      <div *ngFor="let experience of experiences" class="dashboard-card">
+        <h3>{{ experience.position }}</h3>
+        <h4>{{ experience.company }}</h4>
+        <p>{{ experience.duration }}</p>
+        <div class="card-actions">
+          <button (click)="openExperienceForm(experience)" class="edit-btn">Edit</button>
+          <button (click)="deleteExperience(experience.id)" class="delete-btn">Delete</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools Section -->
+  <section class="dashboard-section">
+    <div class="section-header">
+      <h2>Tools</h2>
+      <button (click)="openToolForm()" class="add-btn">Add Tool</button>
+    </div>
+    <div class="cards-grid">
+      <div *ngFor="let tool of tools" class="dashboard-card">
+        <h3>{{ tool.name }}</h3>
+        <p>{{ tool.category }}</p>
+        <div class="card-actions">
+          <button (click)="openToolForm(tool)" class="edit-btn">Edit</button>
+          <button (click)="deleteTool(tool.id)" class="delete-btn">Delete</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacts Section -->
+  <section class="dashboard-section">
+    <div class="section-header">
+      <h2>Contacts</h2>
+      <button (click)="openContactForm()" class="add-btn">Add Contact</button>
+    </div>
+    <div class="cards-grid">
+      <div *ngFor="let contact of contacts" class="dashboard-card">
+        <h3>{{ contact.label }}</h3>
+        <p>{{ contact.type }}: {{ contact.value }}</p>
+        <div class="card-actions">
+          <button (click)="openContactForm(contact)" class="edit-btn">Edit</button>
+          <button (click)="deleteContact(contact.id)" class="delete-btn">Delete</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Form Modal -->
+  <div *ngIf="showProjectForm" class="modal">
+    <div class="modal-content">
+      <h3>{{ editingProject ? 'Edit' : 'Add' }} Project</h3>
+      <form (ngSubmit)="saveProject()">
+        <input [(ngModel)]="newProject.title" name="title" placeholder="Title" required>
+        <textarea [(ngModel)]="newProject.description" name="description" placeholder="Description" required></textarea>
+        <input [(ngModel)]="newProject.imageUrl" name="imageUrl" placeholder="Image URL">
+        <input [(ngModel)]="newProject.githubUrl" name="githubUrl" placeholder="GitHub URL">
+        <input [(ngModel)]="newProject.liveUrl" name="liveUrl" placeholder="Live URL">
+        
+        <label>Technologies:</label>
+        <div *ngFor="let tech of newProject.technologies; let i = index; trackBy: trackByIndex" class="tech-input">
+          <input [(ngModel)]="newProject.technologies[i]" [name]="'tech-' + i" placeholder="Technology">
+          <button type="button" (click)="removeTechnology(i)" class="remove-tech">Remove</button>
+        </div>
+        <button type="button" (click)="addTechnology()" class="add-tech">Add Technology</button>
+        
+        <div class="form-actions">
+          <button type="submit" class="save-btn">Save</button>
+          <button type="button" (click)="closeProjectForm()" class="cancel-btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Experience Form Modal -->
+  <div *ngIf="showExperienceForm" class="modal">
+    <div class="modal-content">
+      <h3>{{ editingExperience ? 'Edit' : 'Add' }} Experience</h3>
+      <form (ngSubmit)="saveExperience()">
+        <input [(ngModel)]="newExperience.position" name="position" placeholder="Position" required>
+        <input [(ngModel)]="newExperience.company" name="company" placeholder="Company" required>
+        <input [(ngModel)]="newExperience.duration" name="duration" placeholder="Duration" required>
+        <input [(ngModel)]="newExperience.location" name="location" placeholder="Location">
+        <textarea [(ngModel)]="newExperience.description" name="description" placeholder="Description" required></textarea>
+        <div class="form-actions">
+          <button type="submit" class="save-btn">Save</button>
+          <button type="button" (click)="closeExperienceForm()" class="cancel-btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tool Form Modal -->
+  <div *ngIf="showToolForm" class="modal">
+    <div class="modal-content">
+      <h3>{{ editingTool ? 'Edit' : 'Add' }} Tool</h3>
+      <form (ngSubmit)="saveTool()">
+        <input [(ngModel)]="newTool.name" name="name" placeholder="Tool Name" required>
+        <input [(ngModel)]="newTool.category" name="category" placeholder="Category" required>
+        <input [(ngModel)]="newTool.proficiency" name="proficiency" placeholder="Proficiency Level">
+        <input [(ngModel)]="newTool.iconUrl" name="iconUrl" placeholder="Icon URL">
+        <div class="form-actions">
+          <button type="submit" class="save-btn">Save</button>
+          <button type="button" (click)="closeToolForm()" class="cancel-btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Contact Form Modal -->
+  <div *ngIf="showContactForm" class="modal">
+    <div class="modal-content">
+      <h3>{{ editingContact ? 'Edit' : 'Add' }} Contact</h3>
+      <form (ngSubmit)="saveContact()">
+        <input [(ngModel)]="newContact.label" name="label" placeholder="Label" required>
+        <input [(ngModel)]="newContact.type" name="type" placeholder="Type (email, phone, etc.)" required>
+        <input [(ngModel)]="newContact.value" name="value" placeholder="Value" required>
+        <input [(ngModel)]="newContact.iconUrl" name="iconUrl" placeholder="Icon URL">
+        <div class="form-actions">
+          <button type="submit" class="save-btn">Save</button>
+          <button type="button" (click)="closeContactForm()" class="cancel-btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
