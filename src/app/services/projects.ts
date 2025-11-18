@@ -1,5 +1,4 @@
 
-// src/app/services/projects.service.ts
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -9,7 +8,7 @@ import { Project } from '../models/project.model';
   providedIn: 'root'
 })
 export class ProjectsService {
-  private apiUrl = 'http://localhost:3000/api/projects'; // Change to your API URL
+  private apiUrl = 'http://localhost:3000/api/projects'; 
 
   constructor(private http: HttpClient) { }
 

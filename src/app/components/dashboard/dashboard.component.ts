@@ -1,4 +1,3 @@
-// src/app/components/dashboard/dashboard.component.ts
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -166,7 +165,6 @@ export class DashboardComponent implements OnInit {
     this.newExperience = this.getEmptyExperience();
   }
 
-  // Tools Methods
   loadTools(): void {
     this.toolsService.getTools().subscribe({
       next: (data) => this.tools = data,
@@ -220,7 +218,6 @@ export class DashboardComponent implements OnInit {
     this.newTool = this.getEmptyTool();
   }
 
-  // Contacts Methods
   loadContacts(): void {
     this.contactService.getContacts().subscribe({
       next: (data) => this.contacts = data,
@@ -274,7 +271,6 @@ export class DashboardComponent implements OnInit {
     this.newContact = this.getEmptyContact();
   }
 
-  // Helper Methods
   getEmptyProject(): Project {
     return { id: 0, title: '', description: '', technologies: [] };
   }
